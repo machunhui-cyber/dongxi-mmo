@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>修仙MMO工程 · 使用说明</title>
+<style>
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; line-height: 1.8; color: #222; background: #faf9f6; margin: 0; padding: 24px; }
+  .wrap { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid #e5e2da; border-radius: 10px; padding: 40px 48px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #d8d4c8; }
+  h3 { font-size: 16px; margin: 20px 0 8px; }
+  p, li { font-size: 14.5px; }
+  ol, ul { padding-left: 22px; }
+  code { background: #f0eee8; border: 1px solid #e0ddd3; border-radius: 4px; padding: 1px 6px; font-family: Consolas, "Courier New", monospace; font-size: 13px; }
+  .kbd { display: inline-block; border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padding: 0 7px; font-family: monospace; background: #f6f5f1; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #ddd8cc; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #f3f1ea; }
+  .warn { background: #fff8ec; border-left: 4px solid #c9a24b; padding: 10px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; font-size: 14px; }
+  .tip { background: #eef4ee; border-left: 4px solid #6b8f71; padding: 10px 16px; border-radius: 0 6px 6px 0; margin: 14px 0; font-size: 14px; }
+  .file { font-family: monospace; font-size: 13.5px; }
+  footer { margin-top: 36px; font-size: 12.5px; color: #888; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>修仙 MMO 工程 · 使用说明</h1>
+<p>这是一个<b>真正的 Unity 游戏工程</b>：东溪世界（地形/水/村舍/泉石/演武场）+ 带骨骼蒙皮的女主「松绡行者」+ NGO 联机。双击即开的 HTML 试玩版是它的设计验证稿，所有布局与手感参数都直接移植了过来。</p>
+
+<h2>1. 打开工程（一次性）</h2>
+<ol>
+<li>安装 <b>Unity Hub</b>（unity.com/download），用 Hub 安装 <b>Unity 6.x LTS</b>（勾选 Windows Build Support）。</li>
+<li>Hub → <b>Projects → Add</b> → 选择本目录 <span class="file">修仙MMO工程</span> 文件夹。</li>
+<li>Unity 首次打开会自动：导入女主 FBX、补齐 NGO 包（manifest.json 已声明 <code>com.unity.netcode 1.12.2</code>）、编译脚本。右下角转圈结束后 Console 无红色报错即成功。</li>
+<li>双击打开场景 <span class="file">Assets/Scenes/Main.unity</span>。</li>
+</ol>
+
+<h2>2. 试玩（单机主机模式）</h2>
+<ol>
+<li>点播放 ▶，按 <span class="kbd">F1</span> → 启动主机。女主出现在村口石径上。</li>
+<li><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> 移动 · <span class="kbd">Shift</span> 疾行 · <span class="kbd">Space</span> 跳跃 · 鼠标左键拖动转视角 · 滚轮缩放。</li>
+<li>走向东边溪湾的<b>听泉石</b>（发光涟漪处），靠近按 <span class="kbd">E</span> → <b>盘膝打坐</b>，灵气涟漪增强。</li>
+<li>动画状态机：待机呼吸 / 走路 / 跑步（幅度加大+前倾）/ 跳跃（空中收腿）/ 打坐（盘坐+吐纳）。</li>
+</ol>
+
+<h2>3. 联机（两个客户端）</h2>
+<ol>
+<li>同一工程再开一个 Unity 实例（或复制整个工程目录到别处再开），打开 <span class="file">Main.unity</span>。</li>
+<li>第二个实例点播放后按 <span class="kbd">F2</span> → 作为客户端加入 <code>127.0.0.1:7777</code>。</li>
+<li>两个角色出现在同一个东溪世界，各自操控自己的角色（NGO NetworkTransform 同步位置/旋转）。</li>
+<li>首次联机会弹 Windows 防火墙提示，选「允许访问」。</li>
+</ol>
+
+<h2>4. 工程结构</h2>
+<table>
+<tr><th>路径</th><th>内容</th></tr>
+<tr><td class="file">Assets/Scenes/Main.unity</td><td>主场景（Main Camera + Bootstrap，脚本引用已配好 GUID）</td></tr>
+<tr><td class="file">Assets/Scripts/GameBootstrap.cs</td><td>启动器：构建世界、加载女主、创建 NGO 管理器、F1/F2</td></tr>
+<tr><td class="file">Assets/Scripts/DongxiWorldBuilder.cs</td><td>东溪世界程序化构建（地形公式/水塘/溪道/村舍/泉石/演武场/植被/灯光，与试玩版同坐标）</td></tr>
+<tr><td class="file">Assets/Scripts/HeroineController.cs</td><td>女主控制：移动/跳跃/打坐触发/状态机调度（NGO NetworkBehaviour）</td></tr>
+<tr><td class="file">Assets/Scripts/HeroineAnimator.cs</td><td>骨骼动画驱动：20 根 Blender 骨骼，参数与试玩版一致</td></tr>
+<tr><td class="file">Assets/Scripts/CameraFollow.cs</td><td>第三人称相机：鼠标拖动/滚轮，暴露 Yaw 供移动换算</td></tr>
+<tr><td class="file">Assets/Resources/Characters/松绡行者_v3.fbx</td><td>女主模型：<b>带骨骼蒙皮</b>（Blender 自动权重绑定，20 骨骼），A 姿 1.98m</td></tr>
+<tr><td class="file">Packages/manifest.json</td><td>NGO 网络包声明（首次打开自动解析）</td></tr>
+</table>
+
+<h2>5. 常见问题</h2>
+<table>
+<tr><th>现象</th><th>解决</th></tr>
+<tr><td>打开工程报「包解析失败」</td><td>联网后 Unity 自动下载 NGO；manifest.json 已固定版本 1.12.2</td></tr>
+<tr><td>按 F1 后角色没出现</td><td>Console 看「找不到女主资源」——确认 FBX 在 Resources/Characters/ 且文件名完全一致</td></tr>
+<tr><td>第二个实例连不上</td><td>防火墙放行；确认两实例端口都是 7777</td></tr>
+<tr><td>角色模型显示但动画不动</td><td>骨骼名字必须匹配（Root/Pelvis/Spine/...），FBX 由 Blender 导出已带骨骼，无需改</td></tr>
+<tr><td>想打包成 exe</td><td>File → Build Settings → 添加 Main 场景 → Build（Windows 平台）</td></tr>
+</table>
+
+<h2>6. 下一步路线图</h2>
+<table>
+<tr><th>阶段</th><th>内容</th></tr>
+<tr><td>① 当前</td><td>东溪世界 + 女主 + 单机/双端联机可玩</td></tr>
+<tr><td>② 角色成长</td><td>境界系统（规格书 02/04）：打坐涨修为、突破、功法解锁</td></tr>
+<tr><td>③ 战斗</td><td>导电演武（规格书 03）：演武场触发电弧 + 音效</td></tr>
+<tr><td>④ 服务器化</td><td>Dedicated Server 构建（规格书 10）：场景分区、独立部署</td></tr>
+<tr><td>⑤ 内容扩展</td><td>任务/NPC（规格书 06）、经济（07）、宗门（08）按表推进</td></tr>
+</table>
+
+<div class="tip">本工程所有场景内容（地形/水/建筑/植被）由脚本程序化生成，改布局只需改 DongxiWorldBuilder.cs 里的坐标——试玩版验证过的布局已全部移植。</div>
+
+<footer>修仙MMO工程 · 东溪松绡行者 · Unity 6 + NGO</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 26
+  productGUID: 7d1b3a5c9e2f4a6b8c0d1e3f5a7b9c1d
+  AndroidProfiler: 0
+  AndroidFilterTouchesWhenObscured: 0
+  AndroidEnableSustainedPerformanceMode: 0
+  defaultScreenOrientation: 4
+  targetDevice: 2
+  useOnDemandResources: 0
+  accelerometerFrequency: 60
+  companyName: DongxiStudio
+  productName: 东溪松绡行者
+  defaultCursor: {fileID: 0}
+  cursorHotspot: {x: 0, y: 0}
+  m_SplashScreenBackgroundSource: {fileID: 0}
+  m_SplashScreenFillColor: {r: 0, g: 0, b: 0, a: 1}
+  m_SplashScreenLogos: []
+  m_VirtualResolution: 1
+  m_SplashScreenLogosList: []
+  m_BuildTargetGraphicsAPIs: []
+  m_BuildTargetPlatformIcons: []
+  m_BuildTargetBatching: []
+  m_BuildTargetShaderSettings: []
+  m_PlatformTargetPixelRate: 0
+  m_TextureCompressionFormat: 0
+  m_BuildTargetDefaultScreenSize: []
+  m_BuildTargetGraphicsJobs: []
+  m_BuildTargetGraphicsJobMode: []
+  m_BuildTargetGraphicsAPIs: []
+  m_BuildTargetTextureCompression: []
+  m_BuildTargetForceCompression: []
+  m_BuildTargetIsFirstTimeBuilt: []
+  m_BuildTargetEnableNativePlatformBackendsForNewInputSystem: []
+  m_BuildTargetDisableNativePlatformBackendsForNewInputSystem: []
+  m_BuildTargetDefaultScreenOrientation: []
+  m_BuildTargetVirtualResolution: []
+  m_BuildTargetPixelRate: []
+  m_BuildTargetTextureCompression: []
+  m_BuildTargetForceCompression: []
+  m_BuildTargetIsFirstTimeBuilt: []
